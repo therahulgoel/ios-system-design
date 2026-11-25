@@ -11,9 +11,9 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Stars](https://img.shields.io/github/stars/therahulgoel/ios-system-design?style=social)](https://github.com/therahulgoel/ios-system-design/stargazers)
 
-**If this helps you land your dream role — give it a ⭐ so others can find it too.**
+**If this helps you land your dream role - give it a ⭐ so others can find it too.**
 
-[📖 Browse All Specs](#-complete-problem-catalog) · [🍏 Swift & Concurrency Guide](docs/swift-language-concurrency-modern-swiftui.md) · [🎯 Leadership & Behavioral Guide](docs/behavioral-engineering-manager-staff-guide.md) · [📊 Cheatsheet](docs/cheatsheet.md) · [🚀 Interview Framework](#-the-45-minute-interview-framework) · [🤝 Contribute](CONTRIBUTING.md) · [👤 Author](#-about-the-author)
+[📖 Browse All Specs](#-complete-problem-catalog) · [🍏 Swift & Concurrency Guide](docs/swift-language-concurrency-modern-swiftui.md) · [✨ SwiftUI Animations Guide](docs/swiftui-animations-guide.md) · [🎯 Leadership & Behavioral Guide](docs/behavioral-engineering-manager-staff-guide.md) · [📊 Cheatsheet](docs/cheatsheet.md) · [🚀 Interview Framework](#-the-45-minute-interview-framework) · [🤝 Contribute](CONTRIBUTING.md) · [👤 Author](#-about-the-author)
 
 </div>
 
@@ -28,7 +28,7 @@ You are a **senior mobile engineer, architect, or engineering leader** preparing
 - **Director of Engineering, Senior Director & AVP / VP** executive system design, organizational scaling & behavioral loops
 - Roles requiring mobile system design depth, people leadership, and organizational scaling at **100M+ user scale**
 
-This is **not** a LeetCode repo. This teaches you to architect production systems on iOS and lead high-performing engineering organizations — the way hiring committees, Bar Raisers, and VP interview panels at top tech companies actually evaluate candidates.
+This is **not** a LeetCode repo. This teaches you to architect production systems on iOS and lead high-performing engineering organizations - the way hiring committees, Bar Raisers, and VP interview panels at top tech companies actually evaluate candidates.
 
 ---
 
@@ -68,7 +68,7 @@ Every spec includes:
 | :--- | :--- | :--- |
 | [🤖 On-Device LLM & Mobile AI Assistant Engine](docs/on-device-llm-ai-engine.md) | INT4 quantization, CoreML/ExecuTorch runtime, local RAG (USearch/SQLite VSS), token streaming, thermal throttling | Apple, Meta, Google, Microsoft, Snap |
 | [📝 How AI Text Summarization Agents Work Under the Hood](docs/how-ai-summarization-agents-work.md) | BPE tokenization, vector embeddings, Self-Attention equations, KV-cache math, Map-Reduce chunking | All FAANG, OpenAI, Anthropic |
-| [📜 Complete History & Evolution of Agentic AI (1950–2026)](docs/history-of-agentic-loops.md) | Game Theory (Deep Blue, AlphaGo), Transformers, Claude XML, MCP, Test-Time Compute (o1/o3, DeepSeek-R1) | All AI & Tech Companies |
+| [📜 Complete History & Evolution of Agentic AI (1950-2026)](docs/history-of-agentic-loops.md) | Game Theory (Deep Blue, AlphaGo), Transformers, Claude XML, MCP, Test-Time Compute (o1/o3, DeepSeek-R1) | All AI & Tech Companies |
 
 ---
 
@@ -144,6 +144,7 @@ Every spec includes:
 | Problem | Key Concepts | Target Companies |
 | :--- | :--- | :--- |
 | [🍏 Swift Language, Concurrency & Modern SwiftUI Guide](docs/swift-language-concurrency-modern-swiftui.md) | Swift 6 strict concurrency, Actors, ARC & side tables, Method Dispatch, SwiftUI layout protocol, @Observable macro | Apple, Meta, Google, Uber, Stripe |
+| [✨ SwiftUI Animations Master Guide](docs/swiftui-animations-guide.md) | Declarative animation loop, spring physics, matched geometry hero effects, Animatable protocol, iOS 17 phase/keyframe animators, 120Hz ProMotion | Apple, Meta, Airbnb, Snap, Google |
 | [🏛 Mobile Platform Eng, Release & Governance (EM)](docs/mobile-platform-engineering-em.md) | Interface vs Implementation graph, 7-day canary train, Sev-1 triage & remote kill switch | Uber, Meta, Airbnb, Stripe |
 | [🖼 Image Loading Library](docs/image-loading-library.md) | 3-tier cache (NSCache → Disk → Network), downsampling, request deduplication | Any image-heavy app |
 | [🌐 Networking Layer / HTTP Client SDK](docs/networking-layer.md) | Protocol-based endpoints, auth interceptor, atomic token refresh, SPKI pinning | All companies |
@@ -181,7 +182,7 @@ Every spec includes:
 | Resource | What's In It |
 | :--- | :--- |
 | [📊 Master Cheatsheet](docs/cheatsheet.md) | All key numbers, decisions, and anti-patterns in one page |
-| [📜 Complete History & Evolution of Agentic AI (1950–2026)](docs/history-of-agentic-loops.md) | Deep Blue, AlphaGo, Transformers, Claude XML, MCP, Test-Time Compute (o1/o3, DeepSeek-R1) |
+| [📜 Complete History & Evolution of Agentic AI (1950-2026)](docs/history-of-agentic-loops.md) | Deep Blue, AlphaGo, Transformers, Claude XML, MCP, Test-Time Compute (o1/o3, DeepSeek-R1) |
 | [📝 How AI Text Summarization Agents Work Under the Hood](docs/how-ai-summarization-agents-work.md) | BPE tokenization, vector embeddings, Self-Attention equations, KV-cache math, Map-Reduce chunking |
 | [🧩 Generic Mobile Problems](docs/generic-mobile-problems.md) | Cross-cutting patterns applicable to any mobile system design |
 
@@ -191,13 +192,13 @@ Every spec includes:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│  Phase             │  Time      │  What You Must Achieve             │
+│ Phase │ Time │ What You Must Achieve │
 ├─────────────────────────────────────────────────────────────────────┤
-│  1. Clarify        │  0–5 min   │  Scope, scale (DAU), offline?, platform │
-│  2. HLD            │  5–15 min  │  Full client-server component map  │
-│  3. Data & API     │  15–25 min │  Entities, endpoints, pagination   │
-│  4. Deep Dives     │  25–40 min │  Own 2–3 hardest subsystems        │
-│  5. Ops & Scale    │  40–45 min │  Failures, metrics, rollout plan   │
+│ 1. Clarify │ 0-5 min │ Scope, scale (DAU), offline?, platform │
+│ 2. HLD │ 5-15 min │ Full client-server component map │
+│ 3. Data & API │ 15-25 min │ Entities, endpoints, pagination │
+│ 4. Deep Dives │ 25-40 min │ Own 2-3 hardest subsystems │
+│ 5. Ops & Scale │ 40-45 min │ Failures, metrics, rollout plan │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -205,15 +206,15 @@ Every spec includes:
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  View Layer         (SwiftUI — zero business logic)           │
+│ View Layer (SwiftUI - zero business logic) │
 ├──────────────────────────────────────────────────────────────┤
-│  Presentation Layer (ViewModel — state, user events)          │
+│ Presentation Layer (ViewModel - state, user events) │
 ├──────────────────────────────────────────────────────────────┤
-│  Domain / Use Case  (Business rules, repository protocols)    │
+│ Domain / Use Case (Business rules, repository protocols) │
 ├──────────────────────────────────────────────────────────────┤
-│  Data Layer         (Repository: Remote + Local)              │
-│     ├── Remote  → URLSession / gRPC / WebSocket               │
-│     └── Local   → SQLite / CoreData / NSCache / Keychain      │
+│ Data Layer (Repository: Remote + Local) │
+│ ├── Remote → URLSession / gRPC / WebSocket │
+│ └── Local → SQLite / CoreData / NSCache / Keychain │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -276,11 +277,11 @@ Every spec includes:
 ### Pagination
 
 ```
-✅  Cursor-based:  GET /feed?after_cursor=eyJpZCI6MTIzfQ==&limit=20
-    → Stable on inserts | O(1) server cost | No duplicates
+✅ Cursor-based: GET /feed?after_cursor=eyJpZCI6MTIzfQ==&limit=20
+ → Stable on inserts | O(1) server cost | No duplicates
 
-❌  Offset-based:  GET /feed?page=5&limit=20
-    → Items shift on insert | O(n) server scan | Duplicates on fast feeds
+❌ Offset-based: GET /feed?page=5&limit=20
+ → Items shift on insert | O(n) server scan | Duplicates on fast feeds
 ```
 
 ---
@@ -300,7 +301,7 @@ Every spec includes:
 
 ## 🤝 Contributing
 
-Found an issue or want to add a new problem? **PRs are welcome.**  
+Found an issue or want to add a new problem? **PRs are welcome.** 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) for quality standards and the spec format.
 
 ---
@@ -309,10 +310,10 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for quality standards and the spe
 
 Built by a mobile engineering leader with **12+ years** scaling iOS apps to **100M+ users** across streaming, social, payments, and e-commerce.
 
-Connect on LinkedIn: **[linkedin.com/in/therahulgoel](https://www.linkedin.com/in/therahulgoel/)**  
+Connect on LinkedIn: **[linkedin.com/in/therahulgoel](https://www.linkedin.com/in/therahulgoel/)** 
 Follow on X / Twitter: **[@therahulgoel](https://x.com/therahulgoel)**
 
-If this helped you level up or land an offer — a ⭐ takes one second and helps this reach engineers who need it.
+If this helped you level up or land an offer - a ⭐ takes one second and helps this reach engineers who need it.
 
 ---
 

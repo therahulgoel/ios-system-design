@@ -1,20 +1,22 @@
-# Mobile System Design — Master Cheatsheet
+# Mobile System Design - Master Cheatsheet
 ### One-page reference for Staff, EM, Principal, Director & AVP interviews. All numbers are real and sourced.
 
 > 🎯 **Preparing for Leadership & Behavioral Rounds?** Review the [FAANG & Tier-1 Behavioral Master Guide for EM, Staff, Director & AVP](behavioral-engineering-manager-staff-guide.md) covering the STAR framework, probing follow-ups, and real questions from Google, Meta, Amazon, Netflix, Apple & Salesforce.
 >
 > 🍏 **Preparing for Swift Concurrency & Architecture Rounds?** Review the [Swift Language, Concurrency & Modern SwiftUI Master Guide](swift-language-concurrency-modern-swiftui.md) covering Swift 6 strict mode, Actors & reentrancy, memory & ARC internals, Method Dispatch, and SwiftUI layout negotiation.
+>
+> ✨ **Mastering SwiftUI Animations & Interactive Physics?** Review the [SwiftUI Animations Master Guide](swiftui-animations-guide.md) covering declarative animation loops, spring equations, hero transitions via matched geometry, custom AnimatableData, and 120Hz ProMotion optimization.
 
 ---
 
 ## The Universal 45-Minute Framework
 
 ```
-0–5 min   → CLARIFY:    Scope (in/out), scale (DAU), offline?, platform?
-5–15 min  → HLD:        4-layer diagram + data flow (CDN → API → Cache → UI)
-15–25 min → DATA/API:   Entities, endpoints, cursor pagination, payload format
-25–40 min → DEEP DIVE:  2-3 hardest subsystems (you choose which ones)
-40–45 min → OPS:        Failure modes, metrics, rollout strategy, A/B gates
+0-5 min → CLARIFY: Scope (in/out), scale (DAU), offline?, platform?
+5-15 min → HLD: 4-layer diagram + data flow (CDN → API → Cache → UI)
+15-25 min → DATA/API: Entities, endpoints, cursor pagination, payload format
+25-40 min → DEEP DIVE: 2-3 hardest subsystems (you choose which ones)
+40-45 min → OPS: Failure modes, metrics, rollout strategy, A/B gates
 ```
 
 **Staff/EM signal**: State your agenda at the start. *"I'll spend 5 minutes on scope, then walk through the full architecture, then deep-dive the sync engine and the offline queue. Does that work?"*
@@ -38,7 +40,7 @@
 - **Thread Safety**: Wrap inside a Swift `actor` or `NSLock` for concurrent access.
 - **Cost-Based Eviction**: Track total byte cost (`width * height * 4` for images) and auto-evict least recently used node when exceeding max cost (e.g., 50MB).
 
-**SQLite WAL numbers**: 2–3x faster writes than DELETE journal mode. Checkpoint every 1,000 writes or 5s. Supports concurrent readers + one writer. Source: [sqlite.org/wal.html](https://sqlite.org/wal.html)
+**SQLite WAL numbers**: 2-3x faster writes than DELETE journal mode. Checkpoint every 1,000 writes or 5s. Supports concurrent readers + one writer. Source: [sqlite.org/wal.html](https://sqlite.org/wal.html)
 
 ---
 
@@ -71,7 +73,7 @@
 
 **WebSocket heartbeat**: 30s ping/pong to detect zombie connections (RFC 6455 recommendation, confirmed by Uber Engineering production config).
 
-**Reconnect backoff**: `delay = min(base × 2^attempt, maxDelay) × (1 ± jitter)` — base: 1s, max: 60s, jitter: ±30%. Jitter prevents thundering herd after server restart.
+**Reconnect backoff**: `delay = min(base × 2^attempt, maxDelay) × (1 ± jitter)` - base: 1s, max: 60s, jitter: ±30%. Jitter prevents thundering herd after server restart.
 
 ---
 
@@ -96,13 +98,13 @@ GET /v1/feed?page=5&limit=20
 ## API Design Principles (Staff-Level Signal)
 
 ```
-Field masking:     GET /v1/posts?fields=id,title,thumbnail    → 40-60% payload reduction
-Versioning:        /v2/ for breaking changes; header for non-breaking
-Idempotency:       Idempotency-Key: <UUID> header for mutations (payments, messages)
-Compression:       Accept-Encoding: gzip → 60-70% smaller JSON payloads
-Cursor in body:    POST for complex search queries with filters; GET for simple feeds
-gRPC vs REST:      Protobuf payload ~5x smaller, ~3x faster serialization than JSON
-Batch endpoint:    POST /v1/batch for multiple operations in one RTT
+Field masking: GET /v1/posts?fields=id,title,thumbnail → 40-60% payload reduction
+Versioning: /v2/ for breaking changes; header for non-breaking
+Idempotency: Idempotency-Key: <UUID> header for mutations (payments, messages)
+Compression: Accept-Encoding: gzip → 60-70% smaller JSON payloads
+Cursor in body: POST for complex search queries with filters; GET for simple feeds
+gRPC vs REST: Protobuf payload ~5x smaller, ~3x faster serialization than JSON
+Batch endpoint: POST /v1/batch for multiple operations in one RTT
 ```
 
 ---
@@ -110,25 +112,25 @@ Batch endpoint:    POST /v1/batch for multiple operations in one RTT
 ## Concurrency Patterns
 
 ```swift
-// ✅ Swift Concurrency — thread-safe shared state
+// ✅ Swift Concurrency - thread-safe shared state
 actor ImageCache {
-    private var store: [URL: UIImage] = [:]
-    func image(for url: URL) -> UIImage? { store[url] }
-    func store(_ image: UIImage, for url: URL) { store[url] = image }
+ private var store: [URL: UIImage] = [:]
+ func image(for url: URL) -> UIImage? { store[url] }
+ func store(_ image: UIImage, for url: URL) { store[url] = image }
 }
 
-// ✅ GCD — background DB writes (never on main thread)
+// ✅ GCD - background DB writes (never on main thread)
 let dbWriteQueue = DispatchQueue(label: "com.app.db.write", qos: .utility)
-let dbReadQueue  = DispatchQueue(label: "com.app.db.read", attributes: .concurrent)
+let dbReadQueue = DispatchQueue(label: "com.app.db.read", attributes: .concurrent)
 
 // ✅ Async/await on ViewModel
 @MainActor
 class FeedViewModel: ObservableObject {
-    @Published var items: [FeedItem] = []
-    func loadFeed() async { items = await repository.fetchFeed() }
+ @Published var items: [FeedItem] = []
+ func loadFeed() async { items = await repository.fetchFeed() }
 }
 
-// ❌ Never do this — main thread DB read blocks UI
+// ❌ Never do this - main thread DB read blocks UI
 let results = db.query("SELECT * FROM messages") // ON MAIN THREAD
 ```
 
@@ -138,40 +140,40 @@ let results = db.query("SELECT * FROM messages") // ON MAIN THREAD
 
 ```
 All WRITES:
-  UI action → ViewModel → SQLite (immediate) → mark dirty=1 → return to UI
-  Background SyncEngine polls dirty=1 → POST to server → mark dirty=0
+ UI action → ViewModel → SQLite (immediate) → mark dirty=1 → return to UI
+ Background SyncEngine polls dirty=1 → POST to server → mark dirty=0
 
 All READS:
-  Always from SQLite — UI never waits for network
+ Always from SQLite - UI never waits for network
 
 Conflict resolution:
-  Last-Write-Wins (LWW)   → server timestamp wins; simple, use for most entities
-  Operational Transform   → server authority; use for text documents (Google Docs)
-  CRDTs                   → peer merge, no authority; use for true offline-first (Figma, Notion)
-  Manual merge UI         → surface conflict to user; use when data loss is unacceptable
+ Last-Write-Wins (LWW) → server timestamp wins; simple, use for most entities
+ Operational Transform → server authority; use for text documents (Google Docs)
+ CRDTs → peer merge, no authority; use for true offline-first (Figma, Notion)
+ Manual merge UI → surface conflict to user; use when data loss is unacceptable
 ```
 
 ---
 
-## Image Pipeline (Universal — Used in 80% of Specs)
+## Image Pipeline (Universal - Used in 80% of Specs)
 
 ```
 imageView.load(url, targetSize: imageView.bounds.size × UIScreen.scale)
-    ↓
+ ↓
 L1: NSCache (key: url+targetSize) → HIT: return UIImage (decoded, display-ready)
-    ↓ MISS
+ ↓ MISS
 L2: DiskCache (key: SHA256(url)) → HIT: decode async on background queue → store L1
-    ↓ MISS
+ ↓ MISS
 Dedup check: in-flight request for same URL? → YES: add completion to observer set
-    ↓ NO
+ ↓ NO
 URLSession fetch on background queue
-    → Decode JPEG/PNG (background thread, never main)
-    → Downsample to targetSize (CGImageSourceCreateThumbnailAtIndex — key API)
-    → Store L1 + L2
-    → Notify all observers
+ → Decode JPEG/PNG (background thread, never main)
+ → Downsample to targetSize (CGImageSourceCreateThumbnailAtIndex - key API)
+ → Store L1 + L2
+ → Notify all observers
 ```
 
-**Critical**: `CGImageSourceCreateThumbnailAtIndex` with `kCGImageSourceThumbnailMaxPixelSize` decodes directly at the target size — avoids allocating full-resolution bitmap. This is the single biggest memory optimization in image loading.
+**Critical**: `CGImageSourceCreateThumbnailAtIndex` with `kCGImageSourceThumbnailMaxPixelSize` decodes directly at the target size - avoids allocating full-resolution bitmap. This is the single biggest memory optimization in image loading.
 
 ---
 
@@ -184,37 +186,37 @@ URLSession fetch on background queue
 | **Context Window** | Max token limit per prompt + completion | $2,048 - 4,096$ tokens on-device |
 | **Quantization** | Weight compression from FP16 (16-bit) to INT4 (4-bit) | FP16: $6\text{GB} \rightarrow$ INT4: $1.5\text{GB}$ file / $\le 500\text{MB}$ RAM |
 | **RAG** | Retrieval-Augmented Generation via local vector search | Cosine Similarity $\ge 0.80$ match |
-| **MCP** | Model Context Protocol — JSON-RPC 2.0 tool calling protocol | Host $\leftrightarrow$ MCP Client $\leftrightarrow$ Native iOS Tools |
+| **MCP** | Model Context Protocol - JSON-RPC 2.0 tool calling protocol | Host $\leftrightarrow$ MCP Client $\leftrightarrow$ Native iOS Tools |
 | **KV-Cache** | Pre-computed Key-Value attention states stored in RAM | $\text{KV Cache RAM} \approx 2 \cdot L \cdot H \cdot D \cdot S \cdot \text{Bytes}$ |
 | **Embeddings** | Dense vector numerical array representing text semantics | 384 dimensions (MobileBERT / MiniLM) |
 | **Hardware Scheduling** | Execution dispatch across ANE, GPU, and CPU | ANE (Neural Engine) $\rightarrow$ Metal GPU $\rightarrow$ CPU fallback |
 
 ### 2. Internals & Memory Math (Quote in Interviews)
 * **Model Weight Memory Equation**:
-  $$\text{RAM Footprint} = \frac{\text{Parameter Count (Billions)} \times \text{Bits per weight}}{8}$$
-  * **3B FP16**: $3 \times 2 = 6\text{ GB RAM}$ $\rightarrow$ **Fails on iOS (OOM crash)**
-  * **3B INT4**: $3 \times 0.5 = 1.5\text{ GB File}$ $\rightarrow$ Memory-mapped (`mmap`) execution $\mathbf{\le 500\text{MB RAM}}$.
+ $$\text{RAM Footprint} = \frac{\text{Parameter Count (Billions)} \times \text{Bits per weight}}{8}$$
+ * **3B FP16**: $3 \times 2 = 6\text{ GB RAM}$ $\rightarrow$ **Fails on iOS (OOM crash)**
+ * **3B INT4**: $3 \times 0.5 = 1.5\text{ GB File}$ $\rightarrow$ Memory-mapped (`mmap`) execution $\mathbf{\le 500\text{MB RAM}}$.
 * **KV-Cache Memory Equation**:
-  $$\text{KV Cache RAM (Bytes)} = 2 \times N_{\text{layers}} \times N_{\text{heads}} \times d_{\text{head}} \times N_{\text{seq}} \times \text{BytesPerElement}$$
-  * *Example*: Llama-3-8B FP16 with 2048 sequence length $= 1.07\text{GB}$.
-  * *On-Device Optimization*: Use **Grouped-Query Attention (GQA)** + **INT8 Quantized KV-Cache** $\rightarrow$ shrinks KV-Cache to **$\sim 128\text{MB}$**.
+ $$\text{KV Cache RAM (Bytes)} = 2 \times N_{\text{layers}} \times N_{\text{heads}} \times d_{\text{head}} \times N_{\text{seq}} \times \text{BytesPerElement}$$
+ * *Example*: Llama-3-8B FP16 with 2048 sequence length $= 1.07\text{GB}$.
+ * *On-Device Optimization*: Use **Grouped-Query Attention (GQA)** + **INT8 Quantized KV-Cache** $\rightarrow$ shrinks KV-Cache to **$\sim 128\text{MB}$**.
 
 ### 3. Model Context Protocol (MCP) Client Architecture
 ```ascii
 +-------------------------------------------------------------------------+
-|                              iOS Host App                               |
-|                                                                         |
-|  +--------------------+   JSON-RPC 2.0   +---------------------------+  |
-|  | Local LLM (CoreML) | <---------------> | MCP Client Coordinator    |  |
-|  +--------------------+                   +-------------+-------------+  |
-|                                                         |                |
-|                                           Dispatches    v                |
-|                                           +---------------------------+  |
-|                                           | Native iOS Tool Handlers  |  |
-|                                           |  - SQLite Database Tool   |  |
-|                                           |  - Event Calendar Tool    |  |
-|                                           |  - Location Service Tool  |  |
-|                                           +---------------------------+  |
+| iOS Host App |
+| |
+| +--------------------+ JSON-RPC 2.0 +---------------------------+ |
+| | Local LLM (CoreML) | <---------------> | MCP Client Coordinator | |
+| +--------------------+ +-------------+-------------+ |
+| | |
+| Dispatches v |
+| +---------------------------+ |
+| | Native iOS Tool Handlers | |
+| | - SQLite Database Tool | |
+| | - Event Calendar Tool | |
+| | - Location Service Tool | |
+| +---------------------------+ |
 +-------------------------------------------------------------------------+
 ```
 
@@ -222,9 +224,9 @@ URLSession fetch on background queue
 ```
 Is Apple Neural Engine (ANE) available & model in CoreML format?
 ├── YES ──> Dispatch to ANE (Zero CPU usage, max power efficiency, TTFT < 100ms)
-└── NO  ──> Is Metal Performance Shaders (MPS) GPU runtime available?
-             ├── YES ──> Dispatch to Metal GPU (ExecuTorch / llama.cpp MPS backend)
-             └── NO  ──> Fallback to Multi-threaded CPU (High thermal wear, battery drain)
+└── NO ──> Is Metal Performance Shaders (MPS) GPU runtime available?
+ ├── YES ──> Dispatch to Metal GPU (ExecuTorch / llama.cpp MPS backend)
+ └── NO ──> Fallback to Multi-threaded CPU (High thermal wear, battery drain)
 ```
 
 ---
@@ -245,16 +247,16 @@ Is Apple Neural Engine (ANE) available & model in CoreML format?
 
 ---
 
-## Production Benchmarks — Complete Reference
+## Production Benchmarks - Complete Reference
 
 | Metric | Target | Source |
 | :--- | :--- | :--- |
 | Cold start (p50) | < 1.2s | Apple HIG; WWDC 2019 Session 423 |
 | Warm start | < 400ms | Google Play Vitals thresholds |
 | UI frame budget (60fps) | 16.6ms | CoreAnimation CADisplayLink |
-| UI frame budget (120Hz) | 8.3ms | ProMotion — CADisplayLink |
-| OOM warning (iPhone 12 class) | ~250MB | WWDC 2018 — iOS Memory Deep Dive |
-| Hard OOM crash | ~350–400MB | Measured crash telemetry |
+| UI frame budget (120Hz) | 8.3ms | ProMotion - CADisplayLink |
+| OOM warning (iPhone 12 class) | ~250MB | WWDC 2018 - iOS Memory Deep Dive |
+| Hard OOM crash | ~350-400MB | Measured crash telemetry |
 | Image memory | width × height × 4 bytes | UIImage ARGB8888 pixel format |
 | Feed page payload | < 15KB compressed | Instagram/Facebook Newsfeed Engineering |
 | API p99 latency (client budget) | < 200ms | Uber API Design Principles |
@@ -266,7 +268,7 @@ Is Apple Neural Engine (ANE) available & model in CoreML format?
 | AVPlayer instance overhead | ~15MB | AVFoundation profiling, Instruments |
 | SQLite WAL checkpoint | Every 1,000 writes or 5s | SQLite WAL documentation |
 | Analytics flush trigger | 30s or 100 events | Firebase Analytics production behavior |
-| Analytics event size | ~200–500 bytes JSON | Firebase Analytics |
+| Analytics event size | ~200-500 bytes JSON | Firebase Analytics |
 | BGAppRefreshTask runtime | Max 30s | Apple Background Tasks WWDC 2019 |
 | Cert pinning rotation | Every 60 days | OWASP Mobile Security Testing Guide |
 | Crash-free session target | > 99.9% | Firebase Crashlytics industry baseline |
@@ -284,39 +286,39 @@ Is Apple Neural Engine (ANE) available & model in CoreML format?
 ## Common Mistakes by Problem Type
 
 ### Feed Design
-- ❌ Using offset pagination (`page=5`) on a live feed → duplicates on fast inserts  
-- ✅ Cursor-based (`after_cursor=...`) — O(1), stable
+- ❌ Using offset pagination (`page=5`) on a live feed → duplicates on fast inserts 
+- ✅ Cursor-based (`after_cursor=...`) - O(1), stable
 
 ### Image Loading
-- ❌ Decoding full-resolution image (4K) and scaling with UIImageView.contentMode  
+- ❌ Decoding full-resolution image (4K) and scaling with UIImageView.contentMode 
 - ✅ Decode directly at display size using `CGImageSourceCreateThumbnailAtIndex`
 
 ### Messaging
-- ❌ Generating new message ID on retry → server creates duplicate message  
+- ❌ Generating new message ID on retry → server creates duplicate message 
 - ✅ UUID generated once on `Send` tap, used as idempotency key on all retries
 
 ### Collaborative Editor
-- ❌ Last-write-wins (timestamp) for text documents → data loss on concurrent edits  
-- ✅ Operational Transformation (OT) — server transforms concurrent ops
+- ❌ Last-write-wins (timestamp) for text documents → data loss on concurrent edits 
+- ✅ Operational Transformation (OT) - server transforms concurrent ops
 
 ### Payment
-- ❌ Showing error on network timeout during payment  
-- ✅ Poll `/status` endpoint every 5s for up to 5 minutes — never assume failure
+- ❌ Showing error on network timeout during payment 
+- ✅ Poll `/status` endpoint every 5s for up to 5 minutes - never assume failure
 
 ### Real-Time Location
-- ❌ Raw GPS coordinates every 1s → battery drain + network noise  
+- ❌ Raw GPS coordinates every 1s → battery drain + network noise 
 - ✅ Kalman filter on device + batch 3-5 positions per frame + distanceFilter: 10m
 
 ### Offline Sync
-- ❌ Blocking UI on network sync result  
+- ❌ Blocking UI on network sync result 
 - ✅ Write to SQLite immediately, sync in background, UI never waits for network
 
 ### Auth Token Refresh
-- ❌ Multiple concurrent 401 responses each trigger a token refresh → race condition  
-- ✅ Atomic token refresh with request queue — one refresh, pending requests wait
+- ❌ Multiple concurrent 401 responses each trigger a token refresh → race condition 
+- ✅ Atomic token refresh with request queue - one refresh, pending requests wait
 
 ### On-Device AI / LLM
-- ❌ Loading unquantized 16-bit FP weights directly into RAM (`Data(contentsOf: url)`).  
+- ❌ Loading unquantized 16-bit FP weights directly into RAM (`Data(contentsOf: url)`). 
 - ✅ Memory-map INT4 4-bit weights (`mmap`) & limit model execution memory to $< 500\text{MB}$.
 
 ---
@@ -325,23 +327,23 @@ Is Apple Neural Engine (ANE) available & model in CoreML format?
 
 ```
 On-Device LLM & AI Engine ←─── Local Vector DB (SQLite VSS / USearch)
-                           ←─── Streaming UI (AsyncSequence)
-                           ←─── Hybrid Cloud Fallback Router
+ ←─── Streaming UI (AsyncSequence)
+ ←─── Hybrid Cloud Fallback Router
 
-History of Agentic Loops   ←─── Minimax (1997) -> MCTS/AlphaGo (2016) -> Transformer (2017)
-(Misc Reference Document)  ←─── CoT/ReAct (2022) -> Claude XML/MCP (2024) -> Test-Time Compute (2026)
+History of Agentic Loops ←─── Minimax (1997) -> MCTS/AlphaGo (2016) -> Transformer (2017)
+(Misc Reference Document) ←─── CoT/ReAct (2022) -> Claude XML/MCP (2024) -> Test-Time Compute (2026)
 
-Mobile Security Engine    ←─── Secure Enclave Hardware Key Derivation
-                           ←─── App Attest (Apple DeviceCheck)
-                           ←─── SPKI TLS 1.3 Pinning & SQLCipher
+Mobile Security Engine ←─── Secure Enclave Hardware Key Derivation
+ ←─── App Attest (Apple DeviceCheck)
+ ←─── SPKI TLS 1.3 Pinning & SQLCipher
 
-Mobile Platform Eng (EM)   ←─── Module Interface vs Implementation Graph
-                           ←─── Core Release Train & Canary Rollout (1% -> 100%)
-                           ←─── Sev-1 Incident Triage & Kill Switches
+Mobile Platform Eng (EM) ←─── Module Interface vs Implementation Graph
+ ←─── Core Release Train & Canary Rollout (1% -> 100%)
+ ←─── Sev-1 Incident Triage & Kill Switches
 
-Image Loading Library      ←─── Social Feed, E-commerce Catalog, Video Feed
-Networking Layer           ←─── All specs (foundation)
-Offline Sync Engine        ←─── Messaging Chat, Collaborative Editor, Catalog
+Image Loading Library ←─── Social Feed, E-commerce Catalog, Video Feed
+Networking Layer ←─── All specs (foundation)
+Offline Sync Engine ←─── Messaging Chat, Collaborative Editor, Catalog
 ```
 
 ---
