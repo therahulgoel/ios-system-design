@@ -144,6 +144,7 @@ Every spec includes:
 | Problem | Key Concepts | Target Companies |
 | :--- | :--- | :--- |
 | [🍏 Swift Language, Concurrency & Modern SwiftUI Guide](docs/swift-language-concurrency-modern-swiftui.md) | Swift 6 strict concurrency, Actors, ARC & side tables, Method Dispatch, SwiftUI layout protocol, @Observable macro | Apple, Meta, Google, Uber, Stripe |
+| [📘 Swift & iOS Complete Revision Guide: Basics to Staff Level](docs/swift-basics-to-staff-guide.md) | 7-phase Big Tech Staff playbook: Swift basics, ARC Side Tables, PWT/VWT, Swift 6 actors, SwiftUI engine, SOLID, Clean Architecture, Design Patterns & Testing | Apple, Meta, Google, Uber, Stripe |
 | [✨ SwiftUI Animations Master Guide](docs/swiftui-animations-guide.md) | Declarative animation loop, spring physics, matched geometry hero effects, Animatable protocol, iOS 17 phase/keyframe animators, 120Hz ProMotion | Apple, Meta, Airbnb, Snap, Google |
 | [🏛 Mobile Platform Eng, Release & Governance (EM)](docs/mobile-platform-engineering-em.md) | Interface vs Implementation graph, 7-day canary train, Sev-1 triage & remote kill switch | Uber, Meta, Airbnb, Stripe |
 | [🖼 Image Loading Library](docs/image-loading-library.md) | 3-tier cache (NSCache → Disk → Network), downsampling, request deduplication | Any image-heavy app |
