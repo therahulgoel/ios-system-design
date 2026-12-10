@@ -1,6 +1,6 @@
 # API Design End-to-End Hands-On Lab (Staff / EM Full-Stack)
 
-Zero-dependency, runnable local lab built on Python 3 standard library + SQLite (`server.py`). No Docker, Postgres, or Redis setup required.
+Zero-dependency, runnable local lab in **Go (`go` 1.27.5 - primary service language)** and **Python 3 + SQLite (`server.py`)**. No Docker, Postgres, or Redis setup required.
 
 ---
 
@@ -15,7 +15,7 @@ Because only **`12 Gi`** is currently free, choose your setup tier carefully:
 
 | Setup Tier | Extra Disk Needed | RAM Used | Software Status on Your Mac | Best For |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: This Lab (Zero Install)** | **~0 MB** (only `ticketmaster.db`, < 1 MB) | **< 50 MB** | **Already installed**: `python3` (`/opt/homebrew/bin/python3`), `sqlite3`, `node`, `npm`, `swift`, `curl`, `git` | Practicing REST, pagination, `Idempotency-Key`, JWT, RBAC, `429` rate limiting, GraphQL N+1 vs. DataLoader, and Swift `URLSession` today. |
+| **Tier 1: This Lab (Go + Python, Zero Docker)** | **~240 MB** (`go` 1.27.5) + ~0 MB (`python3`) | **< 50 MB** | **Installed**: `go` (`/opt/homebrew/bin/go`), `python3`, `sqlite3`, `node`, `npm`, `swift`, `curl`, `git` | Practicing production-style Go services (goroutines, `sync.Mutex`, `net/http`, race detector `-race`), REST, pagination, `Idempotency-Key`, JWT, RBAC, `429` rate limiting, GraphQL N+1 vs. DataLoader, and Swift `URLSession`. |
 | **Tier 2: Native Homebrew (Optional)** | **~300-600 MB** total | **< 500 MB** | **Not yet installed**: `redis-server`, `psql` (Postgres), `protoc`, `grpcurl` (install via `/opt/homebrew/bin/brew`) | Practicing real Redis `XADD`/`XREAD`, real Postgres transactions/indexes, and real `.proto` gRPC calls without VM disk overhead. |
 | **Tier 3: Containers (Docker / OrbStack + Kafka)** | **Free 25-40 GiB first** | **2-6 GB** | **Not installed**: `docker`, `orbctl` | Only needed if you want multi-container Kafka/Flink clusters. Do **not** install Docker Desktop while `/System/Volumes/Data` has only `12 Gi` free (98% full). |
 
@@ -36,6 +36,7 @@ Simple, realistic summary of what each tool does, the basic command to use it, a
 
 | Tool | What It Is (Simple) | Basic Local Command | Why Mention It in Interviews |
 | :--- | :--- | :--- | :--- |
+| **`go` (Golang 1.27.5)** | #1 language for cloud-native microservices, API gateways, and gRPC backends. | `go run server.go` / `go test -race -v ./...` | Fast, compiled, goroutine concurrency, `sync.Mutex`, `context` timeouts, single binary deployment. |
 | **`python3` / `node`** | Lightweight backend runtime to build REST, GraphQL, or SSE APIs fast. | `/opt/homebrew/bin/python3 server.py` | Stateless API / service tier that scales horizontally behind an API Gateway. |
 | **`sqlite3`** | Single-file relational SQL database built into macOS & Python. | `sqlite3 ticketmaster.db ".tables"` | Great for local testing of schemas, indexes, and ACID transactions without DB server setup. |
 | **`curl`** | CLI HTTP client to send `GET`/`POST`/`DELETE` requests with headers & JSON. | `curl -i -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8080/v1/events` | Proves exact HTTP status codes (`201`, `401`, `403`, `409`, `429`), headers (`Idempotency-Key`), and payloads. |
@@ -55,13 +56,18 @@ Simple, realistic summary of what each tool does, the basic command to use it, a
 
 ## 1. Run Automated Verification First (10 Seconds)
 
-From `common-system-design/api-design/hands-on/`:
-
+**Option A - Go (Primary Service Language, with Race Detector):**
 ```bash
-/opt/homebrew/bin/python3 verify_all.py
+cd common-system-design/api-design/hands-on/go
+/opt/homebrew/bin/go test -race -v ./...
 ```
 
-This runs 8 end-to-end tests covering:
+**Option B - Python 3 + SQLite:**
+```bash
+/opt/homebrew/bin/python3 common-system-design/api-design/hands-on/verify_all.py
+```
+
+Both suites run 8 end-to-end tests covering:
 1. REST filtering & sorting (`/v1/events?city=NYC&sort=-date`)
 2. Cursor-based pagination stability
 3. URL versioning (`/v1/events` vs. `/v2/events`)
@@ -75,11 +81,18 @@ This runs 8 end-to-end tests covering:
 
 ## 2. Start the Interactive Local Server
 
+**Go server (recommended):**
 ```bash
-API_LAB_VERBOSE=1 /opt/homebrew/bin/python3 server.py
+cd common-system-design/api-design/hands-on/go
+/opt/homebrew/bin/go run server.go
 ```
 
-Server listens on `http://127.0.0.1:8080` and persists to `ticketmaster.db` in the same folder.
+**Or Python server:**
+```bash
+API_LAB_VERBOSE=1 /opt/homebrew/bin/python3 common-system-design/api-design/hands-on/server.py
+```
+
+Server listens on `http://127.0.0.1:8080` (same endpoints & `curl` walkthrough below work on both).
 
 ---
 
