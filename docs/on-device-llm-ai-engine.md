@@ -91,6 +91,20 @@ graph TD
     C --> D["On-Device Embedding Model (MobileBERT)"]
     D --> E["384-Dimensional Dense Vector Array: [0.12, -0.45, ..., 0.89]"]
     E --> F["SQLite VSS / USearch HNSW Index"]
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class A,D client
+    class B,C success
+    class E service
+    class F db
 ```
 
 ---
@@ -130,6 +144,7 @@ User Prompt: "What time is my flight tomorrow?"
 ### Diagram 3: Model Context Protocol (MCP) Client-Host Tool Execution
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#4f46e5", "actorTextColor": "#ffffff", "actorBorder": "#312e81", "signalColor": "#1e293b", "labelBoxBkgColor": "#eff6ff", "labelBoxBorderColor": "#93c5fd", "noteBkgColor": "#fef3c7", "noteTextColor": "#78350f", "noteBorderColor": "#f59e0b", "activationBkgColor": "#e0e7ff", "activationBorderColor": "#4f46e5"}}}%%
 sequenceDiagram
     autonumber
     participant UI as SwiftUI User Interface

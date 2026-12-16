@@ -82,6 +82,21 @@ flowchart LR
     GW --> ChatSvc
     ChatSvc --> PG
     ChatSvc -->|"sync HTTP"| Inf
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class Client client
+    class GW gateway
+    class ChatSvc service
+    class PG db
+    class Inf worker
 ```
 
 - **Web Client**: The browser or mobile app where the user types prompts and reads responses.
@@ -115,6 +130,21 @@ flowchart LR
     GW --> ChatSvc
     ChatSvc -->|"read messages (cursor pagination)\nwrite assistant msg"| PG
     ChatSvc -->|"sync HTTP"| Inf
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class Client client
+    class GW gateway
+    class ChatSvc service
+    class PG db
+    class Inf worker
 ```
 
 - **Read path**: `GET /chats` returns the user's chats ordered by recent activity (cursor-paginated); `GET /chats/{chatId}/messages` returns one chat's messages (cursor-paginated).
@@ -164,6 +194,22 @@ flowchart LR
     ChatSvc -->|"prompt + runId"| Inf
     Inf -->|"append token (XADD)"| Redis
     Redis -->|"read from last-seq / catch-up (XREAD)"| ChatSvc
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class Client client
+    class GW gateway
+    class ChatSvc service
+    class PG db
+    class Inf worker
+    class Redis cache
 ```
 
 1. Chat Service persists the user message, creates a `Run` (`runId`), and returns `{ runId }` immediately.
@@ -221,6 +267,24 @@ flowchart LR
     PQ <-->|"Batch"| Inf
     Inf -->|"append token"| Redis
     Redis -->|"read from last-seq /\ncatch-up"| ChatSvc
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class Client client
+    class GW gateway
+    class ChatSvc service
+    class RL alert
+    class PG db
+    class PQ queue
+    class Inf worker
+    class Redis cache
 ```
 
 ---

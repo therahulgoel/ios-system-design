@@ -65,6 +65,23 @@ flowchart TD
         AS --> REDIS[(Redis Cache)]
         FS --> ES[(Elasticsearch)]
     end
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    style iOS fill:#eff6ff,stroke:#93c5fd,color:#0f172a
+    style Backend fill:#f5f3ff,stroke:#c4b5fd,color:#0f172a
+    class UI,VM,API client
+    class DBNC,FTS db
+    class LS,AS,FS,ES service
+    class TRIE,REDIS cache
+    class GW gateway
 ```
 
 ### Component Responsibilities

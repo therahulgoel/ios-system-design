@@ -10,6 +10,7 @@ This document traces the complete history of AI agentic loops from 1950 to 2026�
 ## 🗺️ Complete Breakthrough Timeline (1950 – 2026)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"cScale0": "#4f46e5", "cScale1": "#0d9488", "cScale2": "#d97706", "cScale3": "#dc2626", "cScale4": "#7c3aed", "cScale5": "#0284c7"}}}%%
 timeline
     title Complete Timeline of AI Breakthroughs & Agentic Evolution
     1950 : Alan Turing : Turing Test & Machine Intelligence
@@ -40,6 +41,17 @@ graph LR
     B --> C["Alpha-Beta Pruning Filter"]
     C --> D["Static Handcrafted Evaluation Function"]
     D --> E["Optimal Move Choice"]
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class A,B,C,D,E service
 ```
 
 * **1950 — Alan Turing (Turing Test)**: Published *"Computing Machinery and Intelligence"*, asking *"Can machines think?"* and proposing the Imitation Game.
@@ -61,6 +73,18 @@ graph TD
     D --> E["Environment Feedback & Reward"]
     E --> F["Self-Play Backpropagation Update"]
     F --> A
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class A,B,C,D,F service
+    class E db
 ```
 
 * **2012 — AlexNet (Alex Krizhevsky, Ilya Sutskever, Geoffrey Hinton)**:
@@ -84,6 +108,17 @@ graph TD
     B --> C["Chain-of-Thought 'Think step by step'"]
     C --> D["ReAct Loop: Thought -> Action (Tool) -> Observation"]
     D --> E["Structured Response / Result"]
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class A,B,C,D,E service
 ```
 
 * **2017 — Transformer Architecture (Ashish Vaswani, Noam Shazeer et al., Google Research)**:
@@ -117,6 +152,18 @@ graph TD
     GPT3 --> Instruct["InstructGPT / ChatGPT (2022)<br/>RLHF Alignment<br/>Conversational & Intent Following"]
     Instruct --> GPT4["GPT-4 / 4o (2023-2024)<br/>Multimodal (Vision/Audio)<br/>Tool Calling & Native Voice"]
     GPT4 --> Reasoning["o1 / o3 / DeepSeek-R1 (2024-2026)<br/>Inference-Time Search & GRPO<br/>Self-Correction Reasoning Loops"]
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class GPT1,GPT2,GPT3,Instruct,GPT4 service
+    class Reasoning worker
 ```
 
 | Model | Release | Key Creator / Lab | Key Innovation | Why It Mattered |
@@ -135,6 +182,7 @@ graph TD
 How does a web or mobile request to ChatGPT actually work under the hood?
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#4f46e5", "actorTextColor": "#ffffff", "actorBorder": "#312e81", "signalColor": "#1e293b", "labelBoxBkgColor": "#eff6ff", "labelBoxBorderColor": "#93c5fd", "noteBkgColor": "#fef3c7", "noteTextColor": "#78350f", "noteBorderColor": "#f59e0b", "activationBkgColor": "#e0e7ff", "activationBorderColor": "#4f46e5"}}}%%
 sequenceDiagram
     autonumber
     actor User as User (Web / Mobile App)
@@ -189,6 +237,7 @@ sequenceDiagram
 ### Era 4: Tool Calling, Claude & Model Context Protocol (2023 – 2024)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#4f46e5", "actorTextColor": "#ffffff", "actorBorder": "#312e81", "signalColor": "#1e293b", "labelBoxBkgColor": "#eff6ff", "labelBoxBorderColor": "#93c5fd", "noteBkgColor": "#fef3c7", "noteTextColor": "#78350f", "noteBorderColor": "#f59e0b", "activationBkgColor": "#e0e7ff", "activationBorderColor": "#4f46e5"}}}%%
 sequenceDiagram
     autonumber
     participant User as User Prompt
@@ -224,6 +273,21 @@ graph TD
     D --> E{"Verification Passed?"}
     E -- No --> C
     E -- Yes --> F["Emit Final Output Token Stream"]
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    class A client
+    class B worker
+    class C,E success
+    class D service
+    class F queue
 ```
 
 * **2024–2025 — Test-Time Compute & Reasoning Models (OpenAI o1 / o3)**:

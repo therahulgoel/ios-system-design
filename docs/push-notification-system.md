@@ -75,6 +75,23 @@ flowchart TD
     PS -- 7. HTTP/2 POST --> APNS
     APNS -- 8. Deliver --> OS
     OS -- 9. Wake / Display --> APP
+
+    classDef client fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef gateway fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    classDef service fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef worker fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    classDef cache fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef db fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef queue fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef success fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    classDef alert fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    style Backend fill:#eff6ff,stroke:#93c5fd,color:#0f172a
+    style Apple fill:#f5f3ff,stroke:#c4b5fd,color:#0f172a
+    style Client fill:#f0fdf4,stroke:#86efac,color:#0f172a
+    class PS,API gateway
+    class FQ queue
+    class DB db
+    class APNS,APP,OS client
 ```
 
 ### Component Responsibilities
@@ -423,6 +440,7 @@ A: A silent push is server-triggered and guarantees the app wakes up (if not thr
 ### Cross-Platform Push Architecture
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#4f46e5", "actorTextColor": "#ffffff", "actorBorder": "#312e81", "signalColor": "#1e293b", "labelBoxBkgColor": "#eff6ff", "labelBoxBorderColor": "#93c5fd", "noteBkgColor": "#fef3c7", "noteTextColor": "#78350f", "noteBorderColor": "#f59e0b", "activationBkgColor": "#e0e7ff", "activationBorderColor": "#4f46e5"}}}%%
 sequenceDiagram
     participant S as Your Server
     participant FCM as Firebase Cloud Messaging
