@@ -6,7 +6,7 @@
 
 ### Production-grade mobile, backend, and distributed system design for Senior, Staff/Principal, and Engineering Manager (EM / SDM) interviews.
 
-[![Specs](https://img.shields.io/badge/Specs_%26_Guides-48-4f46e5?style=for-the-badge)](README.md#-complete-mobile-problem-catalog)
+[![Specs](https://img.shields.io/badge/Specs_%26_Guides-50-4f46e5?style=for-the-badge)](README.md#-complete-mobile-problem-catalog)
 [![iOS & Swift](https://img.shields.io/badge/iOS_%26_Swift-5.9%2B_%7C_Swift_6-0284c7?style=for-the-badge&logo=swift&logoColor=white)](docs/swift-basics-to-staff-guide.md)
 [![Go Hands-On](https://img.shields.io/badge/Hands--On_Lab-Go_%2B_Python-0d9488?style=for-the-badge&logo=go&logoColor=white)](common-system-design/api-design/hands-on/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669?style=for-the-badge)](LICENSE)
@@ -73,6 +73,8 @@ Architecture guides, key infrastructure technologies, and runnable hands-on labs
 | Resource | Key Concepts |
 | :--- | :--- |
 | [🌐 Networking Essentials](common-system-design/networking-essentials/networking-essentials.md) | OSI L3/L4/L7, DNS, TCP vs. UDP vs. QUIC, HTTP/REST/GraphQL/gRPC, SSE/WebSockets/WebRTC, L4 vs. L7 load balancing, CDN, backoff + jitter, circuit breakers |
+| [📏 Numbers to Know (2026)](common-system-design/numbers-to-know/numbers-to-know.md) | Modern hardware limits (512 GiB-24 TB RAM, 64 TiB DBs, 100k+ ops/sec caches, 1M/s Kafka), scale triggers, and avoiding premature sharding |
+| [⚡ Numbers to Know - Quick Reference](common-system-design/numbers-to-know/quick-reference.md) | 1-page last-minute baseline sheet for compute, network, RDS/Aurora TPS, and Kafka broker limits |
 | [🔌 API Design Guide](common-system-design/api-design/api-design.md) | REST vs. GraphQL vs. gRPC, resource modeling, 9 API principles, cursor vs. offset pagination, `Idempotency-Key`, URL versioning, JWT/RBAC, rate limiting |
 | [🛠 API Design Hands-On Lab (Go + Python + iOS)](common-system-design/api-design/hands-on/README.md) | Runnable zero-dependency **Go (`go test -race`)** & **Python + SQLite** servers, `curl` walkthrough, Swift `URLSession` client, and local Mac tool cheat sheet |
 
@@ -87,7 +89,7 @@ Architecture guides, key infrastructure technologies, and runnable hands-on labs
 
 ## 🗂 Complete Mobile Problem Catalog
 
-**41 iOS & mobile specs/guides** across 10 domains + **7 backend/common guides & labs** (**48 total**).
+**41 iOS & mobile specs/guides** across 10 domains + **9 backend/common guides & labs** (**50 total**).
 
 ---
 
@@ -352,7 +354,7 @@ If this helped you level up or land an offer - a ⭐ takes one second and helps 
 
 <div align="center">
 
-**📱 iOS & Full-Stack System Design · 48 Specs, Guides & Hands-On Labs**
+**📱 iOS & Full-Stack System Design · 50 Specs, Guides & Hands-On Labs**
 
 [⭐ Star this repo](https://github.com/therahulgoel/ios-system-design) · [🔗 Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https://github.com/therahulgoel/ios-system-design) · [🐦 Share on Twitter](https://twitter.com/intent/tweet?text=Comprehensive+iOS+%26+Full-Stack+System+Design+resource+for+Staff+%26+EM+interviews.+47+specs%2C+guides%2C+colorful+Mermaid+diagrams+%26+Go%2FPython+labs.&url=https://github.com/therahulgoel/ios-system-design)
 
