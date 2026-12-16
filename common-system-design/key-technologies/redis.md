@@ -25,6 +25,17 @@ flowchart LR
         K2["Key 2"] --> V2["List: A -> B -> C"]
         K3["Key 3"] --> V3["Hash: { foo: bar, x: y }"]
     end
+
+    classDef key fill:#4f46e5,stroke:#312e81,color:#ffffff,stroke-width:2px
+    classDef strVal fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
+    classDef listVal fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    classDef hashVal fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    style Redis fill:#f8fafc,stroke:#94a3b8,color:#0f172a
+
+    class K1,K2,K3 key
+    class V1 strVal
+    class V2 listVal
+    class V3 hashVal
 ```
 
 Fundamental data structures supported by Redis:
@@ -76,6 +87,17 @@ flowchart TB
         C_Client --> C_M2
         C_Client --> C_M3
     end
+
+    classDef primary fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    classDef replica fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    classDef client fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    style Single fill:#fff7ed,stroke:#fdba74,color:#0f172a
+    style Replicated fill:#eff6ff,stroke:#93c5fd,color:#0f172a
+    style Cluster fill:#f0fdf4,stroke:#86efac,color:#0f172a
+
+    class S_Main,R_Main,C_M1,C_M2,C_M3 primary
+    class R_Sec,C_S1,C_S2,C_S3 replica
+    class C_Client client
 ```
 
 - **Hash Slots & Sharding**: In cluster mode, every key hashes to one of **16,384 hash slots**, distributed across nodes. Clients cache the slot-to-node map and connect directly to the owning node. If a slot moves during rebalancing or failover, the node replies with `MOVED` (not by forwarding) and the client refreshes its map (e.g., via `CLUSTER SHARDS`). Nodes share cluster state via a gossip protocol.
@@ -99,6 +121,10 @@ A single Redis node handles roughly **100k writes per second**, with microsecond
 flowchart LR
     Service["Service"] -->|"1. Check Cache"| Redis[("Redis Cache\n(TTL + allkeys-lru)")]
     Service -->|"2. Query DB (on miss)"| DB[("Database")]
+
+    style Service fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px
+    style Redis fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    style DB fill:#0d9488,stroke:#115e59,color:#ffffff,stroke-width:2px
 ```
 
 - Keys map directly to cached values (e.g., `product:123` as a JSON blob or Redis Hash with `name`, `price`, `inventoryCount`).
@@ -163,6 +189,12 @@ flowchart LR
     CG --> W1["Worker 1"]
     CG --> W2["Worker 2"]
     W1 -.->|"idle timeout -> XCLAIM / XAUTOCLAIM"| W2
+
+    style Prod fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    style Stream fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:2px
+    style CG fill:#d97706,stroke:#92400e,color:#ffffff,stroke-width:2px
+    style W1 fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    style W2 fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
 ```
 
 - Producers append with `XADD`; consumer groups (`XREADGROUP`) track pending items per worker and idle times.
@@ -176,6 +208,11 @@ flowchart LR
     Pub["Publisher"] -->|"PUBLISH / SPUBLISH"| Ch["Channel"]
     Ch -->|"SUBSCRIBE / SSUBSCRIBE"| Sub1["Subscriber 1"]
     Ch --> Sub2["Subscriber 2"]
+
+    style Pub fill:#7c3aed,stroke:#4c1d95,color:#ffffff,stroke-width:2px
+    style Ch fill:#ea580c,stroke:#9a3412,color:#ffffff,stroke-width:2px
+    style Sub1 fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    style Sub2 fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
 ```
 
 - Ephemeral, real-time, **at-most-once** broadcast: offline subscribers miss messages entirely.
@@ -195,6 +232,12 @@ flowchart LR
     Traffic["Surge on 1 Hot Key\n(e.g., product:123)"] --> N1["Node 1\n(Overloaded)"]
     Normal["Normal Traffic"] --> N2["Node 2"]
     Normal --> N3["Node 3..100"]
+
+    style Traffic fill:#e11d48,stroke:#881337,color:#ffffff,stroke-width:2px
+    style N1 fill:#dc2626,stroke:#7f1d1d,color:#ffffff,stroke-width:3px
+    style Normal fill:#0284c7,stroke:#0c4a6e,color:#ffffff,stroke-width:2px
+    style N2 fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
+    style N3 fill:#059669,stroke:#064e3b,color:#ffffff,stroke-width:2px
 ```
 
 When one key absorbs disproportionate traffic, the single node owning its hash slot saturates and fails. Remediations and tradeoffs:
